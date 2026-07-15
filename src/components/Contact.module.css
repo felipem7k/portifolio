@@ -1,0 +1,55 @@
+.contact {
+    background: var(--bg-subtle);
+    scroll-margin-top: 90px;
+}
+
+.inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 140px 6vw;
+    text-align: center;
+}
+
+.title {
+    margin: 20px 0 0;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+}
+
+.text {
+    margin: 20px auto 0;
+    max-width: 44ch;
+    color: var(--text-muted);
+    font-size: 17px;
+}
+
+.emailButton {
+    margin-top: 36px;
+}
+
+.social {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 56px;
+}
+
+.socialLink {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 3px;
+    transition: color 200ms ease, border-color 200ms ease;
+}
+
+.socialLink:hover {
+    color: var(--brand-text);
+    border-color: var(--brand);
+}

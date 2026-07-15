@@ -1,0 +1,80 @@
+.projects {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 6vw 112px;
+    scroll-margin-top: 90px;
+}
+
+.list {
+    display: grid;
+    gap: 24px;
+}
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 44px;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.number {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--brand-text);
+}
+
+.title {
+    margin: 12px 0 0;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.description {
+    margin: 14px 0 0;
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.tags {
+    margin-top: 24px;
+}
+
+.highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-self: center;
+}
+
+.highlights li {
+    display: flex;
+    gap: 14px;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.mark {
+    color: var(--brand);
+    flex: none;
+    margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+    .card {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 32px;
+    }
+}

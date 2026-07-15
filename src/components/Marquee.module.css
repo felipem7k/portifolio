@@ -1,0 +1,52 @@
+.band {
+    position: relative;
+    overflow: hidden;
+    height: 150px;
+    background: linear-gradient(180deg, var(--bg) 50%, var(--bg-subtle) 50%);
+}
+
+.strip {
+    position: absolute;
+    top: 50%;
+    left: -5%;
+    width: 110%;
+    transform: translateY(-50%) rotate(-2.5deg);
+    background: var(--brand);
+    padding: 16px 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    gap: 56px;
+    animation: marquee 26s linear infinite;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.group {
+    display: flex;
+    gap: 56px;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track {
+        animation: none;
+    }
+}

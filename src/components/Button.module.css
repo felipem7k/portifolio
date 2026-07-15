@@ -1,0 +1,107 @@
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+    padding: 7px 7px 7px 24px;
+    border-radius: var(--radius-full);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease, transform 0.3s var(--spring);
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+.chip {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex: none;
+}
+
+.arrow {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    transition: transform 0.42s var(--spring);
+}
+
+.arrowB {
+    transform: translate(-135%, 135%);
+}
+
+.btn:hover .arrowA {
+    transform: translate(135%, -135%);
+}
+
+.btn:hover .arrowB {
+    transform: translate(0, 0);
+}
+
+.primary {
+    background: var(--brand);
+    color: var(--text-on-brand);
+}
+
+.primary:hover {
+    background: var(--brand-hover);
+    color: var(--text-on-brand);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--brand) 80%, transparent);
+}
+
+.primary .chip {
+    background: var(--text-on-brand);
+    color: var(--brand);
+}
+
+.secondary {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+.secondary:hover {
+    color: var(--text);
+    border-color: var(--text);
+    transform: translateY(-2px);
+}
+
+.secondary .chip {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.lg {
+    font-size: 16px;
+    padding: 8px 8px 8px 28px;
+}
+
+.lg .chip {
+    width: 40px;
+    height: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .arrow {
+        transition: none;
+    }
+
+    .btn:hover {
+        transform: none;
+    }
+}
