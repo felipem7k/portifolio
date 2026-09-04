@@ -16,15 +16,15 @@ export const Hero = () => {
                     }
                     en={
                         <>
-                            I build <em className="accent accent-brand">backends</em> that ship as product.
+                            I build <em className="accent accent-brand">backends</em> that become products.
                         </>
                     }
                 />
             </h1>
             <p className={styles.subtitle}>
                 <T
-                    pt="Fundador da DK Development — 1.700+ licenças vendidas de sistemas que eu projeto, construo e opero de ponta a ponta: código, banco de dados, pagamentos, deploy e suporte."
-                    en="Founder of DK Development — 1,700+ licenses sold of systems I design, build and run end to end: code, database, payments, deploy and support."
+                    pt="Fundador da DK Development. 1.700+ licenças vendidas de sistemas que eu projeto, construo e opero: código, banco de dados, pagamentos, deploy e suporte."
+                    en="Founder of DK Development. 1,700+ licenses sold of systems I design, build and run: code, database, payments, deploy and support."
                 />
             </p>
             <div className={styles.actions}>

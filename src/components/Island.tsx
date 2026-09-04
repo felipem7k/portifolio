@@ -3,7 +3,10 @@ import { useLang } from "../i18n/LangContext";
 import { T } from "../i18n/T";
 import { useTheme } from "../hooks/ThemeContext";
 import { useActiveSection, type Section } from "../hooks/useActiveSection";
+import { useScrolled } from "../hooks/useScrolled";
 import styles from "./Island.module.css";
+
+const JOIN_THRESHOLD = 24;
 
 const SECTIONS: Section[] = [
     {
@@ -92,6 +95,7 @@ export const Island = () => {
     const { lang, toggleLang } = useLang();
     const { theme, toggleTheme } = useTheme();
     const activeSection = useActiveSection(SECTIONS);
+    const scrolled = useScrolled(JOIN_THRESHOLD);
     const [open, setOpen] = useState(false);
     const [pulsing, setPulsing] = useState(false);
     const islandRef = useRef<HTMLDivElement>(null);
@@ -135,7 +139,9 @@ export const Island = () => {
         };
     }, []);
 
-    const islandClasses = [styles.island, open ? styles.open : "", pulsing ? styles.pulse : ""].filter(Boolean).join(" ");
+    const islandClasses = [styles.island, scrolled ? "" : styles.docked, open ? styles.open : "", pulsing ? styles.pulse : ""]
+        .filter(Boolean)
+        .join(" ");
 
     return (
         <div className={islandClasses} ref={islandRef}>

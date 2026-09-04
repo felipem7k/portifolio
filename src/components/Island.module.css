@@ -1,17 +1,30 @@
 .island {
+    --island-ink: var(--island-fg);
+    --island-ink-muted: rgba(244, 245, 247, 0.72);
+    --island-accent: var(--blue-300);
+    --island-surface: rgba(255, 255, 255, 0.08);
+    --island-surface-hover: rgba(255, 255, 255, 0.16);
+    --island-offset: 16px;
+    --island-gap: 0px;
+    /* largura da ilha sem nenhum espaçamento extra (marca + nav + padding); só existe para o estado encostado alinhar suas bordas com a coluna de conteúdo das seções */
+    --island-natural-width: 606px;
+
     position: fixed;
-    top: 16px;
+    top: 0;
     left: 50%;
-    translate: -50% 0;
+    translate: -50% var(--island-offset);
     z-index: 100;
     display: flex;
     align-items: center;
-    background: var(--island-bg);
-    color: var(--island-fg);
+    gap: var(--island-gap);
+    background: color-mix(in srgb, var(--island-bg) 80%, transparent);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    color: var(--island-ink);
     border-radius: 999px;
     padding: 7px 7px 7px 8px;
     box-shadow: 0 10px 34px rgba(0, 0, 0, 0.32), 0 2px 8px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    transition: border-radius 0.55s var(--spring), padding 0.45s var(--spring), scale 0.4s var(--spring);
+    transition: translate 0.55s var(--spring), gap 0.55s var(--spring), padding 0.45s var(--spring), border-radius 0.55s var(--spring), background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease, color 0.3s ease, scale 0.4s var(--spring);
     max-width: calc(100vw - 24px);
 }
 
@@ -34,7 +47,7 @@
 }
 
 .brand:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--island-surface);
 }
 
 .brandDot {
@@ -62,8 +75,9 @@
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 500;
-    color: var(--blue-300);
+    color: var(--island-accent);
     padding-left: 1px;
+    transition: color 0.3s ease;
 }
 
 .caret {
@@ -71,8 +85,8 @@
     width: 7px;
     height: 7px;
     margin-left: 3px;
-    border-right: 1.5px solid rgba(244, 245, 247, 0.5);
-    border-bottom: 1.5px solid rgba(244, 245, 247, 0.5);
+    border-right: 1.5px solid color-mix(in srgb, currentColor 55%, transparent);
+    border-bottom: 1.5px solid color-mix(in srgb, currentColor 55%, transparent);
     transform: rotate(45deg) translateY(-1px);
     transition: transform 0.35s var(--spring);
 }
@@ -119,21 +133,21 @@
     font-weight: 500;
     padding: 7px 12px;
     border-radius: 999px;
-    color: rgba(244, 245, 247, 0.72);
+    color: var(--island-ink-muted);
     white-space: nowrap;
     text-decoration: none;
     transition: all 0.18s;
 }
 
 .nav a:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.08);
+    color: var(--island-ink);
+    background: var(--island-surface);
 }
 
 .langButton {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--island-surface);
     border: none;
-    color: var(--island-fg);
+    color: var(--island-ink);
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 500;
@@ -143,17 +157,17 @@
     border-radius: 999px;
     cursor: pointer;
     margin-left: 4px;
-    transition: background 0.2s;
+    transition: background 0.2s, color 0.3s ease;
 }
 
 .langButton:hover {
-    background: rgba(255, 255, 255, 0.16);
+    background: var(--island-surface-hover);
 }
 
 .themeButton {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--island-surface);
     border: none;
-    color: var(--island-fg);
+    color: var(--island-ink);
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -162,29 +176,42 @@
     font-size: 13px;
     display: grid;
     place-items: center;
-    transition: background 0.2s, transform 0.4s var(--spring);
+    transition: background 0.2s, color 0.3s ease, transform 0.4s var(--spring);
 }
 
 .themeButton:hover {
-    background: rgba(255, 255, 255, 0.16);
+    background: var(--island-surface-hover);
     transform: rotate(18deg);
 }
 
-.open .context,
-.island:focus-within .context {
+.open .context {
     max-width: 0;
     opacity: 0;
     padding-right: 0;
 }
 
-.open .nav,
-.island:focus-within .nav {
+.open .nav {
     max-width: 620px;
     opacity: 1;
     padding-right: 4px;
 }
 
-@media (hover: hover) and (pointer: fine) {
+/* abrir na horizontal só faz sentido onde a nav cabe em linha; no celular ela abre na vertical, pelo .open */
+@media (min-width: 641px) {
+    .island:focus-within .context {
+        max-width: 0;
+        opacity: 0;
+        padding-right: 0;
+    }
+
+    .island:focus-within .nav {
+        max-width: 620px;
+        opacity: 1;
+        padding-right: 4px;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 641px) {
     .island:hover .context {
         max-width: 0;
         opacity: 0;
@@ -198,10 +225,42 @@
     }
 }
 
+@media (min-width: 861px) {
+    .island.docked {
+        --island-ink: var(--text);
+        --island-ink-muted: var(--text-muted);
+        --island-accent: var(--brand-text);
+        --island-surface: color-mix(in srgb, var(--text) 8%, transparent);
+        --island-surface-hover: color-mix(in srgb, var(--text) 14%, transparent);
+        --island-offset: 0px;
+        --island-gap: max(12px, calc((min(1100px, 100vw) - 12vw - var(--island-natural-width)) / 2));
+
+        padding: 13px 8px 13px 10px;
+        background: transparent;
+        backdrop-filter: blur(0px) saturate(100%);
+        -webkit-backdrop-filter: blur(0px) saturate(100%);
+        box-shadow: 0 10px 34px rgba(0, 0, 0, 0), 0 2px 8px rgba(0, 0, 0, 0), inset 0 1px 0 rgba(255, 255, 255, 0);
+    }
+
+    .island.docked .context {
+        max-width: 0;
+        opacity: 0;
+        padding-right: 0;
+    }
+
+    .island.docked .nav {
+        max-width: 620px;
+        opacity: 1;
+        padding-right: 4px;
+    }
+}
+
 @media (max-width: 640px) {
     .island {
-        top: 12px;
+        --island-offset: 12px;
         padding: 6px 10px;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
     .context {
@@ -212,35 +271,43 @@
         display: block;
     }
 
-    .open {
-        flex-wrap: wrap;
-        justify-content: center;
-        border-radius: 22px;
-        padding: 8px;
-    }
-
-    .open .nav {
+    /* a nav ocupa uma linha própria em qualquer estado; assim fechar anima só a altura, em vez de o layout voltar pra horizontal de uma vez */
+    .nav {
         flex-basis: 100%;
-        max-width: 100%;
-        opacity: 1;
-        margin-top: 6px;
         flex-direction: column;
         align-items: stretch;
         gap: 3px;
-        padding: 6px 2px 2px;
+        max-width: 100%;
+        max-height: 0;
+        visibility: hidden;
+        transition: max-height 0.45s var(--spring), opacity 0.3s ease, margin 0.45s var(--spring), padding 0.45s var(--spring), visibility 0.45s;
     }
 
-    .open .nav a {
+    .nav a {
         padding: 12px 14px;
         border-radius: 12px;
     }
 
-    .open .langButton,
-    .open .themeButton {
+    .langButton,
+    .themeButton {
         width: 100%;
         height: 40px;
         border-radius: 12px;
         margin: 6px 0 0;
+    }
+
+    .open {
+        border-radius: 22px;
+        padding: 8px;
+    }
+
+    /* precisa ser maior que a nav aberta, senão corta: se entrarem mais itens, aumente */
+    .open .nav {
+        max-height: 420px;
+        opacity: 1;
+        visibility: visible;
+        margin-top: 6px;
+        padding: 6px 2px 2px;
     }
 }
 

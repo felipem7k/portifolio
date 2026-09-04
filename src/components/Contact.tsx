@@ -32,8 +32,8 @@ export const Contact = () => {
                 </h2>
                 <p className={styles.text}>
                     <T
-                        pt="Buscando vaga backend — remoto ou onde estiver o desafio certo. Respondo rápido."
-                        en="Looking for a backend role — remote or wherever the right challenge is. I reply fast."
+                        pt="Buscando vaga backend, remoto ou presencial em qualquer lugar. Respondo rápido."
+                        en="Looking for a backend role, remote or on-site anywhere. I reply fast."
                     />
                 </p>
                 <Button variant="primary" size="lg" href={gmailComposeUrl(CONTACT_EMAIL)} target="_blank" rel="noopener" className={styles.emailButton}>

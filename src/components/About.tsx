@@ -19,20 +19,20 @@ export const About = () => {
                         <T
                             pt={
                                 <>
-                                    Autodidata, movido a <em className="accent accent-brand">produto</em>.
+                                    Autodidata. Aprendi <em className="accent accent-brand">vendendo</em> o que construí.
                                 </>
                             }
                             en={
                                 <>
-                                    Self-taught, driven by <em className="accent accent-brand">product</em>.
+                                    Self-taught. I learned by <em className="accent accent-brand">selling</em> what I built.
                                 </>
                             }
                         />
                     </h2>
                     <p className={styles.text}>
                         <T
-                            pt="A DK Development começou como um script e virou uma operação que eu toco de ponta a ponta — arquitetura, autenticação, pagamentos, infraestrutura e suporte a clientes em produção. Curso Sistemas para Internet no IFSC e meu próximo passo é claro: escalar esse conhecimento dentro de um time."
-                            en="DK Development started as one script and became an operation I run end to end — architecture, authentication, payments, infrastructure and customer support in production. I'm studying Internet Systems at IFSC, and my next step is clear: scaling that knowledge inside a team."
+                            pt="A DK Development começou como um script e virou uma operação que eu toco sozinho: arquitetura, autenticação, pagamentos, infraestrutura e suporte ao cliente. Hoje curso Sistemas para Internet no IFSC e quero fazer isso com um time do lado."
+                            en="DK Development started as one script and became an operation I run alone: architecture, authentication, payments, infrastructure and customer support. I'm studying Internet Systems at IFSC, and I want to do this with a team next to me."
                         />
                     </p>
                     <div className={styles.stats}>

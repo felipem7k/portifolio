@@ -45,8 +45,8 @@ const MILESTONES: Milestone[] = [
             en: "Formal grounding"
         },
         text: {
-            pt: "Sistemas para Internet no IFSC, aprofundando arquitetura e boas práticas.",
-            en: "Internet Systems at IFSC, going deeper on architecture and best practices.",
+            pt: "Cursando Sistemas para Internet no IFSC.",
+            en: "Studying Internet Systems at IFSC.",
         },
     },
     {
@@ -57,8 +57,8 @@ const MILESTONES: Milestone[] = [
         },
         titleAccent: true,
         text: {
-            pt: "Próximo passo: escalar o que aprendi construindo sozinho dentro de um time de verdade, com outras pessoas e outros desafios.",
-            en: "Next step: scaling what I learned building alone inside a real team, with other people and other challenges.",
+            pt: "Levar o que aprendi construindo sozinho para dentro de um time.",
+            en: "Taking what I learned building alone into a team.",
         },
         isNext: true,
     },
@@ -75,12 +75,12 @@ export const Journey = () => {
                     <T
                         pt={
                             <>
-                                De um script a uma operação — e o <em className="accent accent-brand">próximo capítulo</em>.
+                                De um script a uma operação, e o <em className="accent accent-brand">próximo passo</em>.
                             </>
                         }
                         en={
                             <>
-                                From one script to an operation — and the <em className="accent accent-brand">next chapter</em>.
+                                From one script to an operation, and the <em className="accent accent-brand">next step</em>.
                             </>
                         }
                     />
