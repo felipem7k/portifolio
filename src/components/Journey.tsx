@@ -34,8 +34,8 @@ const MILESTONES: Milestone[] = [
             en: "Scale and operations"
         },
         text: {
-            pt: "1.700+ licenças, loja própria, painel, pagamentos e infraestrutura em produção.",
-            en: "1,700+ licenses, own storefront, panel, payments and infrastructure in production.",
+            pt: "2.000+ licenças, loja própria, painel, pagamentos e infraestrutura em produção.",
+            en: "2,000+ licenses, own storefront, panel, payments and infrastructure in production.",
         },
     },
     {

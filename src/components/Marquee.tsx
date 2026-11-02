@@ -8,7 +8,7 @@ const MarqueeGroup = () => (
         </span>
         <span>✳</span>
         <span>
-            <T pt="1.700+ licenças" en="1,700+ licenses" />
+            <T pt="2.000+ licenças" en="2,000+ licenses" />
         </span>
         <span>✳</span>
         <span>

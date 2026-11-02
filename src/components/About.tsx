@@ -5,7 +5,7 @@ import styles from "./About.module.css";
 const SKILLS = ["PHP", "Laravel", "TypeScript", "Node.js", "MySQL", "Lua", "React"];
 
 export const About = () => {
-    const licenses = useCountUp(1700, "+");
+    const licenses = useCountUp(2000, "+");
 
     return (
         <section className={styles.about} id="sobre">

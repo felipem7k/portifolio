@@ -50,8 +50,8 @@ const CASES: CaseStudy[] = [
         tags: ["Node.js", "TypeScript", "MySQL", "REST API"],
         highlights: [
             {
-                pt: "1.700+ licenças gerenciadas em produção",
-                en: "1,700+ licenses managed in production"
+                pt: "2.000+ licenças gerenciadas em produção",
+                en: "2,000+ licenses managed in production"
             },
             {
                 pt: "Validação em tempo real contra uso não autorizado",
