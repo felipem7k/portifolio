@@ -31,8 +31,8 @@ export const About = () => {
                     </h2>
                     <p className={styles.text}>
                         <T
-                            pt="A DK Development começou como um script e virou uma operação que eu toco sozinho: arquitetura, autenticação, pagamentos, infraestrutura e suporte ao cliente. Hoje curso Sistemas para Internet no IFSC e quero fazer isso com um time do lado."
-                            en="DK Development started as one script and became an operation I run alone: architecture, authentication, payments, infrastructure and customer support. I'm studying Internet Systems at IFSC, and I want to do this with a team next to me."
+                            pt="A DK Development começou como um script e virou uma operação que toquei sozinho até 2026: arquitetura, autenticação, pagamentos, infraestrutura e suporte ao cliente. Hoje curso Sistemas para Internet no IFSC e quero fazer isso com um time do lado."
+                            en="DK Development started as one script and became an operation I ran alone until 2026: architecture, authentication, payments, infrastructure and customer support. I'm studying Internet Systems at IFSC, and I want to do this with a team next to me."
                         />
                     </p>
                     <div className={styles.stats}>
@@ -45,9 +45,9 @@ export const About = () => {
                             </div>
                         </div>
                         <div className={styles.stat}>
-                            <div className={styles.statValue}>2021</div>
+                            <div className={styles.statValue}>5 anos</div>
                             <div className={styles.statLabel}>
-                                <T pt="Operando desde" en="Running since" />
+                                <T pt="Na DK (2021–2026)" en="At DK (2021–2026)" />
                             </div>
                         </div>
                         <div className={styles.stat}>
