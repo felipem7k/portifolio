@@ -14,12 +14,12 @@ const CASES: CaseStudy[] = [
     {
         number: "01",
         title: {
-            pt: "DK Development — a plataforma",
-            en: "DK Development — the platform",
+            pt: "DK Development — a plataforma (2021–2026)",
+            en: "DK Development — the platform (2021–2026)",
         },
         description: {
-            pt: "Loja, painel de clientes, entrega automática, pagamentos e integração com Discord. Atende servidores de GTA RP no Brasil e na América Latina.",
-            en: "Storefront, customer panel, automated delivery, payments and Discord integration. It serves GTA RP servers across Brazil and Latin America.",
+            pt: "Loja, painel de clientes, entrega automática, pagamentos e integração com Discord. Atendeu servidores de GTA RP no Brasil e na América Latina até 2026.",
+            en: "Storefront, customer panel, automated delivery, payments and Discord integration. It served GTA RP servers across Brazil and Latin America until 2026.",
         },
         tags: ["PHP", "Laravel", "TypeScript", "Node.js", "MySQL", "Lua"],
         highlights: [
@@ -32,8 +32,8 @@ const CASES: CaseStudy[] = [
                 en: "Integrated payments and per-product licensing"
             },
             {
-                pt: "VPS, banco de dados e deploy que eu mesmo administro",
-                en: "VPS, database and deploys I administer myself"
+                pt: "VPS, banco de dados e deploy que eu mesmo administrava",
+                en: "VPS, database and deploys I administered myself"
             },
         ],
     },
@@ -44,8 +44,8 @@ const CASES: CaseStudy[] = [
             en: "Licensing & authentication system",
         },
         description: {
-            pt: "Emite, valida e revoga as licenças de todos os produtos da loja, com autenticação servidor-a-servidor.",
-            en: "Issues, validates and revokes the licenses of every product in the store, with server-to-server authentication.",
+            pt: "Emitia, validava e revogava as licenças de todos os produtos da loja, com autenticação servidor-a-servidor.",
+            en: "Issued, validated and revoked the licenses of every product in the store, with server-to-server authentication.",
         },
         tags: ["Node.js", "TypeScript", "MySQL", "REST API"],
         highlights: [
@@ -75,12 +75,12 @@ export const Projects = () => {
                 <T
                     pt={
                         <>
-                            Dois sistemas que eu opero <em className="accent">em produção</em> desde 2021.
+                            Dois sistemas que operei <em className="accent">em produção</em> de 2021 a 2026.
                         </>
                     }
                     en={
                         <>
-                            Two systems I've run <em className="accent">in production</em> since 2021.
+                            Two systems I ran <em className="accent">in production</em> from 2021 to 2026.
                         </>
                     }
                 />
