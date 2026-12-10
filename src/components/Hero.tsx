@@ -23,8 +23,8 @@ export const Hero = () => {
             </h1>
             <p className={styles.subtitle}>
                 <T
-                    pt="Fundador da DK Development. 2.000+ licenças vendidas de sistemas que eu projeto, construo e opero: código, banco de dados, pagamentos, deploy e suporte."
-                    en="Founder of DK Development. 2,000+ licenses sold of systems I design, build and run: code, database, payments, deploy and support."
+                    pt="Fundei e mantive a DK Development de 2021 a 2026: 2.000+ licenças vendidas de sistemas que projetei, construí e operei, do código ao banco de dados, pagamentos, deploy e suporte."
+                    en="Founded and ran DK Development from 2021 to 2026: 2,000+ licenses sold of systems I designed, built and ran, from code to database, payments, deploy and support."
                 />
             </p>
             <div className={styles.actions}>
