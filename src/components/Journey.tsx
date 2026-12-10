@@ -26,7 +26,7 @@ const MILESTONES: Milestone[] = [
     {
         label: (
             <>
-                2021 → <T pt="hoje" en="today" />
+                2021 → 2026
             </>
         ),
         title: {
@@ -34,8 +34,8 @@ const MILESTONES: Milestone[] = [
             en: "Scale and operations"
         },
         text: {
-            pt: "2.000+ licenças, loja própria, painel, pagamentos e infraestrutura em produção.",
-            en: "2,000+ licenses, own storefront, panel, payments and infrastructure in production.",
+            pt: "2.000+ licenças, loja própria, painel, pagamentos e infraestrutura que mantive em produção até 2026.",
+            en: "2,000+ licenses, own storefront, panel, payments and infrastructure I kept in production until 2026.",
         },
     },
     {
