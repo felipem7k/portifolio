@@ -12,7 +12,7 @@ const MarqueeGroup = () => (
         </span>
         <span>✳</span>
         <span>
-            <T pt="Em produção desde 2021" en="In production since 2021" />
+            <T pt="5 anos em produção" en="5 years in production" />
         </span>
         <span>✳</span>
         <span>
