@@ -6,7 +6,6 @@ import styles from "./Contact.module.css";
 const SOCIAL_LINKS = [
     { label: "GitHub", href: "https://github.com/felipem7k" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/felipe-machado-da-silveira-380306182/" },
-    { label: "dkscripts.com.br", href: "https://dkscripts.com.br" },
 ];
 
 export const Contact = () => {
