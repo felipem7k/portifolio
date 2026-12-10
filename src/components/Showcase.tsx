@@ -6,7 +6,6 @@ import styles from "./Showcase.module.css";
 
 interface ShowcaseItem {
     url: string;
-    href: string;
     label: Bilingual;
     image: string;
     alt: string;
@@ -16,7 +15,6 @@ interface ShowcaseItem {
 const ITEMS: ShowcaseItem[] = [
     {
         url: "dkscripts.com.br",
-        href: "https://dkscripts.com.br",
         label: {
             pt: "Landing page da DK Development",
             en: "DK Development landing page"
@@ -27,7 +25,6 @@ const ITEMS: ShowcaseItem[] = [
     },
     {
         url: "shop.dkscripts.com.br",
-        href: "https://shop.dkscripts.com.br",
         label: {
             pt: "Loja da DK Development",
             en: "DK Development store"
@@ -38,7 +35,6 @@ const ITEMS: ShowcaseItem[] = [
     },
     {
         url: "panel.dkscripts.com.br",
-        href: "https://panel.dkscripts.com.br",
         label: {
             pt: "Painel do cliente",
             en: "Customer panel"
@@ -49,7 +45,6 @@ const ITEMS: ShowcaseItem[] = [
     },
     {
         url: "dk_animations_ext · in-game UI",
-        href: "https://shop.dkscripts.com.br/produto/dk_animations_ext",
         label: {
             pt: "Script de animações para GTA RP",
             en: "GTA RP animations script"
@@ -74,7 +69,7 @@ export const Showcase = () => {
                         className={styles.card}
                         style={{ top: `${item.top}px` }}
                     >
-                        <a className={styles.cardLink} href={item.href} target="_blank" rel="noopener">
+                        <div className={styles.cardLink}>
                             <div className={styles.chrome}>
                                 <span className={styles.dot}></span>
                                 <span className={styles.dot}></span>
@@ -87,7 +82,7 @@ export const Showcase = () => {
                             <div className={styles.screen}>
                                 <img src={item.image} alt={item.alt} loading="lazy" />
                             </div>
-                        </a>
+                        </div>
                     </figure>
                 ))}
             </section>
