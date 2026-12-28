@@ -3,7 +3,7 @@ import type { Lang } from "./types";
 
 export interface LangContextValue {
     lang: Lang;
-    toggleLang: () => void;
+    chooseLang: (lang: Lang) => void;
 }
 
 export const LangContext = createContext<LangContextValue | null>(null);

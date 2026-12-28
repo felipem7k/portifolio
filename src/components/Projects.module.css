@@ -1,80 +1,43 @@
 .projects {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 32px 6vw 112px;
-    scroll-margin-top: 90px;
+    position: relative;
+    z-index: 2;
+    padding: var(--section-space) var(--gutter);
+    background: var(--gold);
+    color: var(--green-night);
+}
+
+.lead {
+    max-width: 30em;
+    margin-top: 24px;
+    font-size: 19px;
 }
 
 .list {
     display: grid;
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 72px clamp(32px, 7vw, 120px);
+    margin-top: clamp(56px, 8vw, 112px);
 }
 
-.card {
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 44px;
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    transition: box-shadow 200ms ease, transform 200ms ease;
+.list h3 {
+    font-size: clamp(32px, 4.3vw, 64px);
 }
 
-.card:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-2px);
+.list p {
+    max-width: 32em;
+    margin-top: 20px;
+    font-size: 19px;
 }
 
-.number {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--brand-text);
-}
-
-.title {
-    margin: 12px 0 0;
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-}
-
-.description {
-    margin: 14px 0 0;
-    color: var(--text-muted);
+.list .details {
+    margin-top: 14px;
     font-size: 16px;
 }
 
-.tags {
-    margin-top: 24px;
-}
-
-.highlights {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    align-self: center;
-}
-
-.highlights li {
-    display: flex;
-    gap: 14px;
-    color: var(--text);
-    font-size: 15px;
-}
-
-.mark {
-    color: var(--brand);
-    flex: none;
-    margin-top: 2px;
-}
-
-@media (max-width: 900px) {
-    .card {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding: 32px;
-    }
+.list a {
+    display: inline-block;
+    margin-top: 12px;
+    padding-block: 10px;
+    font-weight: 650;
+    text-underline-offset: 6px;
 }

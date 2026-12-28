@@ -1,40 +1,44 @@
 import { T } from "../i18n/T";
-import { CONTACT_EMAIL, gmailComposeUrl } from "../lib/email";
-import { Button } from "./Button";
 import styles from "./Hero.module.css";
 
 export const Hero = () => {
     return (
-        <header className={styles.hero} id="topo">
-            <span className={styles.eyebrow}>Felipe Machado · Backend Developer</span>
-            <h1 className={styles.title}>
-                <T
-                    pt={
-                        <>
-                            Eu construo <em className={`accent accent-brand`}>backends</em> que viram produto.
-                        </>
-                    }
-                    en={
-                        <>
-                            I build <em className="accent accent-brand">backends</em> that become products.
-                        </>
-                    }
-                />
-            </h1>
-            <p className={styles.subtitle}>
-                <T
-                    pt="Fundei e mantive a DK Development de 2021 a 2026: 2.000+ licenças vendidas de sistemas que projetei, construí e operei, do código ao banco de dados, pagamentos, deploy e suporte."
-                    en="Founded and ran DK Development from 2021 to 2026: 2,000+ licenses sold of systems I designed, built and ran, from code to database, payments, deploy and support."
-                />
-            </p>
-            <div className={styles.actions}>
-                <Button variant="primary" href={gmailComposeUrl(CONTACT_EMAIL)} target="_blank" rel="noopener">
-                    <T pt="Fale comigo" en="Get in touch" />
-                </Button>
-                <Button variant="secondary" href="#projetos">
-                    <T pt="Ver projetos" en="See projects" />
-                </Button>
+        <section className={styles.hero} id="topo">
+            <div className={styles.copy}>
+                <h1>
+                    <T
+                        pt={
+                            <>
+                                Eu construí <br />a máquina inteira.
+                            </>
+                        }
+                        en={
+                            <>
+                                I built <br />
+                                the whole machine.
+                            </>
+                        }
+                    />
+                </h1>
+                <p>
+                    <T
+                        pt="Loja, pagamento, licenças, entrega e servidor. Cinco anos como desenvolvedor backend numa plataforma só, de ponta a ponta."
+                        en="Store, payments, licenses, delivery and server. Five years as a backend developer on a single platform, end to end."
+                    />
+                </p>
+                <div className={styles.actions}>
+                    <a className={styles.contact} href="#contato">
+                        <T pt="Fale comigo" en="Get in touch" />
+                    </a>
+                    <a className={styles.look} href="#por-dentro">
+                        <T pt="Veja por dentro" en="Look inside" />
+                        <svg viewBox="0 0 12 12" aria-hidden="true">
+                            <path d="M2 4l4 4 4-4" />
+                        </svg>
+                    </a>
+                </div>
             </div>
-        </header>
+            <div className={styles.slot} data-machine-slot="hero" />
+        </section>
     );
 };

@@ -1,0 +1,138 @@
+.board {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 5%;
+    filter: drop-shadow(0 30px 40px rgb(0 10 7 / 0.55));
+}
+
+.edge {
+    fill: none;
+    stroke: rgb(190 255 226 / 0.16);
+    stroke-width: 1.5;
+}
+
+.decoration,
+.trace,
+.charged,
+.pulse {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.decoration {
+    stroke: rgb(120 220 180 / 0.1);
+    stroke-width: 2;
+}
+
+.trace {
+    stroke: #6c5a30;
+    stroke-width: 4;
+}
+
+.charged {
+    stroke: var(--gold);
+    stroke-width: 4;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+.isCharged {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 700ms ease-in-out;
+}
+
+.pulse {
+    stroke: #fff3d2;
+    stroke-width: 6;
+    stroke-dasharray: 16 200;
+    stroke-dashoffset: 16;
+    animation: travel 700ms ease-in-out forwards;
+}
+
+.fast .pulse {
+    stroke: #d5ffec;
+    animation: travel 220ms linear 3 forwards;
+}
+
+@keyframes travel {
+    to {
+        stroke-dashoffset: -100;
+    }
+}
+
+.pin {
+    fill: #aeb5b2;
+}
+
+.rim {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.08);
+    stroke-width: 1.5;
+    transition: stroke 400ms;
+}
+
+.led {
+    fill: #45504c;
+    transition: fill 400ms;
+}
+
+.name,
+.detail {
+    fill: #9caaa4;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-anchor: middle;
+    transition: fill 400ms;
+}
+
+.detail {
+    fill: #74827c;
+    font-size: 13.5px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.isLight .name {
+    fill: #0c211a;
+}
+
+.isLight .detail {
+    fill: #2b4a3f;
+}
+
+.isLight .led {
+    fill: rgb(0 0 0 / 0.28);
+}
+
+.isLit .name {
+    fill: #ffffff;
+}
+
+.isLit .detail {
+    fill: #b7c5bf;
+}
+
+.isLit .rim {
+    stroke: rgb(127 240 192 / 0.75);
+}
+
+.isLit .led {
+    fill: var(--mint);
+    filter: drop-shadow(0 0 4px var(--mint));
+}
+
+.isLight.isLit .name {
+    fill: #031d17;
+}
+
+.isLight.isLit .detail {
+    fill: #17382e;
+}
+
+.isLight.isLit .led {
+    fill: #0b8a5c;
+    filter: none;
+}
