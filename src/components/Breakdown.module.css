@@ -1,6 +1,8 @@
 .breakdown {
     position: relative;
     height: 560vh;
+    height: 560lvh;
+    background: var(--titanium);
 }
 
 .stage {
@@ -84,7 +86,7 @@
         top: 6%;
         left: 0;
         width: 100%;
-        height: 50%;
+        height: 47%;
     }
 
     .copy {

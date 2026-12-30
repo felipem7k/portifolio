@@ -7,19 +7,23 @@ import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Journey } from "./components/Journey";
 import { LangSwitch } from "./components/LangSwitch";
-import { MachineCanvas } from "./components/MachineCanvas";
+import { MachineRun } from "./components/MachineRun";
 import { Projects } from "./components/Projects";
+import { usePageTint } from "./hooks/usePageTint";
 
 const App = () => {
+    usePageTint();
+
     return (
         <>
             <Header />
             <LangSwitch />
-            <MachineCanvas />
             <main>
-                <Hero />
-                <Breakdown />
-                <Bench />
+                <MachineRun>
+                    <Hero />
+                    <Breakdown />
+                    <Bench />
+                </MachineRun>
                 <Evolution />
                 <Automation />
                 <Projects />

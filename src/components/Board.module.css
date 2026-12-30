@@ -3,7 +3,7 @@
     width: 100%;
     height: auto;
     border-radius: 5%;
-    filter: drop-shadow(0 30px 40px rgb(0 10 7 / 0.55));
+    box-shadow: 0 30px 60px rgb(0 10 7 / 0.55);
 }
 
 .edge {
@@ -121,7 +121,6 @@
 
 .isLit .led {
     fill: var(--mint);
-    filter: drop-shadow(0 0 4px var(--mint));
 }
 
 .isLight.isLit .name {
@@ -134,5 +133,4 @@
 
 .isLight.isLit .led {
     fill: #0b8a5c;
-    filter: none;
 }

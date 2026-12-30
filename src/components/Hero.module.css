@@ -90,9 +90,14 @@
 }
 
 @media (max-width: 820px) {
+    /* Taller than the screen on purpose: the next section is light, and it would show through behind the browser's bottom bar. */
+    .hero {
+        min-height: max(100vh + 60px, 740px);
+        min-height: max(100lvh + 60px, 740px);
+    }
+
     .slot {
-        top: auto;
-        bottom: -4%;
+        top: calc(max(100svh, 680px) * 1.04 - 100vw);
         width: 100vw;
         height: 100vw;
     }

@@ -13,13 +13,15 @@
 html {
     scroll-behavior: smooth;
     color-scheme: light;
+    background: var(--stage);
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
     font-family: var(--font-sans);
     font-size: 17px;
     line-height: 1.55;
-    background: var(--titanium);
+    background: var(--stage);
     color: var(--ink);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
