@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { T } from "../i18n/T";
 import type { Bilingual } from "../i18n/types";
 import { LAYER_COUNT, machineState } from "../machine/machineState";
+import { playSound } from "../sound/sound";
 import styles from "./Breakdown.module.css";
 
 interface Layer {
@@ -86,7 +87,11 @@ export const Breakdown = () => {
             const index = Math.min(LAYER_COUNT - 1, Math.max(0, Math.floor(layerProgress * LAYER_COUNT)));
 
             machineState.explode = Math.min(1, Math.max(0, (progress + 0.12) / (OPENING_SHARE + 0.12)));
-            machineState.focus = layerProgress >= 0 ? index : -1;
+            const focus = layerProgress >= 0 ? index : -1;
+            if (focus !== machineState.focus) {
+                machineState.focus = focus;
+                playSound("tick");
+            }
             setActive(index);
         };
 

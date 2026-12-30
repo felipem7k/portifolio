@@ -1,0 +1,68 @@
+.dials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 200px));
+    justify-content: space-evenly;
+    gap: 24px;
+}
+
+.player {
+    text-align: center;
+    font-weight: 600;
+}
+
+.dial {
+    position: relative;
+    aspect-ratio: 1;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.dial:active {
+    cursor: grabbing;
+}
+
+.dial:focus-visible {
+    border-radius: 50%;
+}
+
+.scale {
+    position: absolute;
+    inset: 0;
+    stroke: var(--green-night);
+    stroke-width: 1.6;
+}
+
+/* Turned metal: the light stays where it is while the mark goes around. */
+.knob {
+    position: absolute;
+    inset: 11%;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 60%, rgb(0 0 0 / 0.22) 61% 63%, transparent 64%), conic-gradient(from 20deg, #f9fafa, #929b9e 12%, #e8ebec 24%, #a3abae 38%, #fbfcfc 50%, #959ea1 63%, #e4e8e9 76%, #a0a8ab 88%, #f9fafa);
+    box-shadow: 0 1px 0 1px rgb(255 255 255 / 0.5) inset, 0 14px 22px rgb(60 38 6 / 0.45), 0 2px 4px rgb(60 38 6 / 0.5);
+}
+
+.pointer {
+    position: absolute;
+    inset: 0;
+}
+
+.pointer::before {
+    content: "";
+    position: absolute;
+    top: 7%;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 24%;
+    border-radius: 4px;
+    background: var(--green);
+    box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.5), 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.hint {
+    margin-top: 22px;
+    font-size: 15px;
+    text-align: center;
+}

@@ -3,6 +3,7 @@ import { T } from "../i18n/T";
 import type { Bilingual } from "../i18n/types";
 import { useSequence } from "../hooks/useSequence";
 import { Board, type Chip, type Trace } from "./Board";
+import plate from "../styles/plate.module.css";
 import styles from "./Evolution.module.css";
 
 interface Step {
@@ -443,7 +444,7 @@ const Speed = () => {
 
 export const Evolution = () => {
     return (
-        <section className={styles.evolution} id="evolucao">
+        <section className={`${plate.plate} ${plate.board} ${styles.evolution}`} id="evolucao">
             <h2>
                 <T pt="Ela nasceu dentro do Discord." en="It was born inside Discord." />
             </h2>

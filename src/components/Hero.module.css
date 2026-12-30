@@ -1,40 +1,52 @@
 .hero {
     position: relative;
-    min-height: max(100svh, 680px);
-    padding: clamp(96px, 13vh, 150px) var(--gutter) 0;
-    background: radial-gradient(60% 55% at 50% 82%, #17382e, transparent) var(--stage);
+    min-height: max(100svh, 640px);
+    background: radial-gradient(52% 62% at 72% 58%, #1c4638, transparent) var(--stage);
     color: var(--on-dark);
-    text-align: center;
     overflow: clip;
 }
 
 .copy {
     position: relative;
     z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: max(100svh, 640px);
+    padding: clamp(92px, 13vh, 128px) var(--gutter) clamp(28px, 5vh, 52px);
 }
 
+/* Big enough to share the space with the machine instead of sitting politely above it. */
 .copy h1 {
-    font-size: clamp(42px, min(7.4vw, 11.6vh), 116px);
-    letter-spacing: -0.04em;
-    line-height: 1.03;
+    margin-left: -0.05em;
+    font-size: min(11.6vw, 21.5svh);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    text-shadow: 0 2px 28px rgb(0 10 7 / 0.4);
+}
+
+.copy h1 span {
+    display: block;
+    width: max-content;
+}
+
+.footing {
+    max-width: 480px;
 }
 
 .copy p {
-    max-width: 31em;
-    margin: 22px auto 0;
     color: var(--on-dark-soft);
-    font-size: clamp(17px, 1.45vw, 21px);
+    font-size: clamp(17px, 1.3vw, 20px);
     line-height: 1.45;
-    text-wrap: balance;
 }
 
 .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: 8px 28px;
-    margin-top: 24px;
+    margin-top: 22px;
     font-size: 17px;
 }
 
@@ -82,22 +94,41 @@
 
 .slot {
     position: absolute;
-    left: 50%;
-    top: 47%;
-    width: min(100vw, 92vh);
-    height: min(100vw, 92vh);
+    left: 71%;
+    top: 14svh;
+    width: min(58vw, 92svh);
+    height: 92svh;
     transform: translateX(-50%);
 }
 
 @media (max-width: 820px) {
     /* Taller than the screen on purpose: the next section is light, and it would show through behind the browser's bottom bar. */
     .hero {
-        min-height: max(100vh + 60px, 740px);
-        min-height: max(100lvh + 60px, 740px);
+        min-height: max(100vh + 60px, 760px);
+        min-height: max(100lvh + 60px, 760px);
+    }
+
+    .copy {
+        display: block;
+        min-height: 0;
+        padding-top: 88px;
+    }
+
+    .copy h1 {
+        font-size: min(17.2vw, 11.5svh);
+    }
+
+    .footing {
+        margin-top: 20px;
+    }
+
+    .actions {
+        margin-top: 14px;
     }
 
     .slot {
-        top: calc(max(100svh, 680px) * 1.04 - 100vw);
+        left: 60%;
+        top: calc(max(100svh, 660px) * 1.1 - 100vw);
         width: 100vw;
         height: 100vw;
     }

@@ -1,29 +1,188 @@
 .automation {
-    position: relative;
-    z-index: 2;
-    padding: var(--section-space) var(--gutter);
-    background: var(--titanium);
+    --belt-top: 118px;
+    --belt-height: 132px;
 }
 
-.automation h2 {
-    max-width: 13em;
-}
-
-.plugin {
+.intro {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 40px clamp(32px, 7vw, 120px);
-    margin-top: clamp(48px, 7vw, 104px);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px clamp(32px, 6vw, 104px);
+    align-items: end;
 }
 
-.lead {
-    max-width: 26em;
+.intro p {
+    max-width: 30em;
     font-size: 19px;
+}
+
+.line {
+    position: relative;
+    margin-top: clamp(48px, 6vw, 88px);
+}
+
+.belt {
+    position: absolute;
+    inset: var(--belt-top) calc(var(--gutter) * -1) auto;
+    height: var(--belt-height);
+    background: repeating-linear-gradient(90deg, transparent 0 34px, rgb(255 255 255 / 0.05) 34px 36px), linear-gradient(#0c1011, #242b2d 12%, #1a2021 88%, #0c1011);
+    box-shadow: 0 1.5px 0 rgb(255 255 255 / 0.75), inset 0 10px 18px rgb(0 0 0 / 0.6);
+}
+
+/* Before the first station and after the last one it waits outside the screen, like a real line. */
+.carrier {
+    position: absolute;
+    top: calc(var(--belt-top) + 12px);
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    transform: translateX(calc((var(--position) - 0.5) * 20%));
+    transition: transform 620ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.cartridge {
+    display: block;
+    width: 150px;
+    margin-left: -75px;
+    overflow: visible;
+}
+
+.pins rect {
+    fill: #dcae5c;
+    transition: transform 300ms var(--ease-out);
+}
+
+.pins rect:nth-child(odd) {
+    transform: translateY(-7px);
+}
+
+.pins rect:nth-child(3n) {
+    transform: translate(3px, -3px);
+}
+
+.pins.isAligned rect {
+    transform: none;
+}
+
+.mark {
+    opacity: 0;
+    transition: opacity 180ms;
+}
+
+.mark text {
+    fill: #14191a;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.mark path {
+    fill: none;
+    stroke: #4b5557;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.mark .film {
+    stroke: #eef3f0;
+    stroke-width: 4;
+    stroke-linecap: butt;
+}
+
+.mark .check {
+    stroke: #3f2a08;
+    stroke-width: 3.5;
+    stroke-linejoin: round;
+}
+
+.isStamped {
+    opacity: 1;
+}
+
+.isOnGreen text {
+    fill: #ffffff;
+}
+
+.isOnGreen path {
+    stroke: #a6cbbd;
+}
+
+.stations {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.stations li {
+    padding-top: calc(var(--belt-top) + var(--belt-height) + 26px);
+    padding-inline: 10px;
+    text-align: center;
+    color: var(--ink-soft);
+    transition: color 300ms;
+}
+
+.stations .isDone {
+    color: var(--ink);
+}
+
+.tool {
+    position: absolute;
+    top: 0;
+    width: 80px;
+    margin-left: -40px;
+    fill: #596466;
+    transform: translateY(-6px);
+}
+
+.piston {
+    fill: #aab2b5;
+}
+
+.isPressing {
+    animation: press 520ms 560ms ease-in-out both;
+}
+
+@keyframes press {
+    0%,
+    100% {
+        transform: translateY(-6px);
+    }
+
+    45%,
+    60% {
+        transform: translateY(38px);
+        fill: var(--green);
+    }
+}
+
+.stations h3 {
+    font-size: clamp(18px, 1.65vw, 24px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.stations p {
+    max-width: 17em;
+    margin: 8px auto 0;
+    font-size: 15px;
+    line-height: 1.4;
+    opacity: 0;
+    transition: opacity 400ms;
+}
+
+.stations .isDone p {
+    opacity: 1;
+}
+
+.after {
+    display: grid;
+    grid-template-columns: auto 1fr minmax(0, 24em);
+    gap: 14px 20px;
+    align-items: center;
+    margin-top: clamp(40px, 5vw, 72px);
 }
 
 .run {
     min-height: 50px;
-    margin-top: 28px;
     padding: 0 22px;
     border-radius: 999px;
     background: var(--green-deep);
@@ -43,67 +202,74 @@
 }
 
 .note {
-    margin-top: 12px;
     color: var(--ink-soft);
     font-size: 15px;
 }
 
-.steps li {
-    padding-bottom: 22px;
-    font-size: clamp(26px, 3.5vw, 52px);
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.025em;
-    transition: color 400ms;
-}
-
-.steps .isDone {
-    color: var(--green);
-}
-
-.steps .isCurrent {
-    animation: work 425ms ease-in-out infinite alternate;
-}
-
-@keyframes work {
-    from {
-        color: #9ba6a6;
-    }
-
-    to {
-        color: var(--green);
-    }
-}
-
-.result {
-    display: block;
-    min-height: 26px;
-    margin-top: 6px;
-    color: var(--ink-soft);
-    font-size: 17px;
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.5;
-    opacity: 0;
-    transform: translateY(-6px);
-    transition: opacity 400ms, transform 400ms var(--ease-out);
-}
-
-.isDone .result {
-    opacity: 1;
-    transform: none;
-}
-
 .others {
-    max-width: 24em;
-    margin-top: clamp(48px, 7vw, 96px);
-    font-size: clamp(20px, 2.1vw, 28px);
+    font-size: 19px;
     line-height: 1.4;
-    letter-spacing: -0.015em;
 }
 
 @media (max-width: 820px) {
-    .plugin {
+    .intro {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* The line runs down the left side of the screen. */
+    .belt {
+        inset: -20px auto -20px calc(var(--gutter) * -1);
+        width: calc(var(--gutter) + 112px);
+        height: auto;
+        background: repeating-linear-gradient(transparent 0 34px, rgb(255 255 255 / 0.05) 34px 36px), linear-gradient(90deg, #0c1011, #242b2d 12%, #1a2021 88%, #0c1011);
+        box-shadow: 1.5px 0 0 rgb(255 255 255 / 0.75), inset 0 0 18px rgb(0 0 0 / 0.6);
+    }
+
+    .line {
+        overflow-y: clip;
+        overflow-clip-margin: 20px;
+    }
+
+    .carrier {
+        top: 0;
+        height: 100%;
+        transform: translateY(calc((var(--position) - 0.5) * 20%));
+    }
+
+    .cartridge {
+        width: 96px;
+        margin: -34px 0 0 0;
+    }
+
+    .stations {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: 1fr;
+    }
+
+    .stations li {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 136px;
+        padding: 0 0 0 128px;
+        text-align: left;
+    }
+
+    .stations h3 {
+        font-size: 21px;
+    }
+
+    .stations p {
+        margin: 6px 0 0;
+    }
+
+    .tool {
+        display: none;
+    }
+
+    .after {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+        margin-top: 56px;
     }
 }

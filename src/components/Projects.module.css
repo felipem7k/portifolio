@@ -1,8 +1,4 @@
 .projects {
-    position: relative;
-    z-index: 2;
-    padding: var(--section-space) var(--gutter);
-    background: var(--gold);
     color: var(--green-night);
 }
 
@@ -14,9 +10,23 @@
 
 .list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
     gap: 72px clamp(32px, 7vw, 120px);
-    margin-top: clamp(56px, 8vw, 112px);
+    margin-top: clamp(40px, 5vw, 72px);
+}
+
+.list article {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 36px;
+}
+
+.demo {
+    display: grid;
+    align-content: center;
+    width: 100%;
+    min-height: 300px;
 }
 
 .list h3 {

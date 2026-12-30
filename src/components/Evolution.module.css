@@ -1,8 +1,5 @@
 .evolution {
-    position: relative;
-    z-index: 2;
-    padding: var(--section-space) var(--gutter);
-    background: var(--green-deep);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='420' fill='none' stroke='%237ff0c0' stroke-opacity='.055' stroke-width='3'%3E%3Cpath d='M0 60h120l40 40v110l30 30h330M520 60H330l-30-30V0M300 420v-60l30-30h70l40-40h80M0 290h60l50 50v80M0 240h40'/%3E%3Ccircle cx='60' cy='290' r='7'/%3E%3Ccircle cx='330' cy='330' r='7'/%3E%3Ccircle cx='160' cy='210' r='7'/%3E%3C/svg%3E") var(--green-deep);
     color: var(--on-dark);
 }
 

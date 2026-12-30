@@ -5,7 +5,7 @@
     display: flex;
     align-items: center;
     gap: 32px;
-    padding: 20px calc(var(--gutter) + 168px) 20px var(--gutter);
+    padding: 20px calc(var(--gutter) + 216px) 20px var(--gutter);
     font-size: 15px;
     font-weight: 500;
     color: var(--on-dark);

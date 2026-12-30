@@ -5,6 +5,8 @@ import type { Bilingual } from "../i18n/types";
 import { SERVERS, type CheckId, type License, type Verdict } from "../license/licenseAuthority";
 import { useLicenseBench, type Moment } from "../license/useLicenseBench";
 import { machineState } from "../machine/machineState";
+import { setVisitorLicense } from "../license/visitorLicense";
+import { playSound } from "../sound/sound";
 import styles from "./Bench.module.css";
 
 const CHECKS: Record<CheckId, Bilingual> = {
@@ -138,6 +140,7 @@ export const Bench = () => {
     useEffect(() => {
         machineState.isLicensed = license !== null && !license.isRevoked;
         machineState.benchOpen = verdict?.allowed ? 0.62 : 0;
+        setVisitorLicense(license && !license.isRevoked ? license.code : null);
         machineState.code = license?.code ?? "";
         machineState.timeTurn = cursor * 0.35;
         machineState.spin = cursor * 1.1;
@@ -151,6 +154,9 @@ export const Bench = () => {
                 slotRef.current?.scrollIntoView({
                     block: "center"
                 });
+            }
+            if (result) {
+                playSound(result.allowed ? "unlock" : "deny");
             }
             if (result && !result.allowed) {
                 machineState.jolt += 1;
@@ -226,13 +232,19 @@ export const Bench = () => {
                     />
 
                     <div className={styles.actions}>
-                        <button type="button" className={license ? styles.quiet : styles.main} disabled={isBusy} onClick={() => void run(issue)}>
+                        <button type="button" data-sound="own" className={license ? styles.quiet : styles.main} disabled={isBusy} onClick={() => {
+                                playSound("issue");
+                                void run(issue);
+                            }}>
                             <T pt="Gerar licença" en="Issue license" />
                         </button>
                         <button type="submit" className={license ? styles.main : styles.quiet} disabled={isBusy || !moment.typedCode}>
                             <T pt="Validar" en="Validate" />
                         </button>
-                        <button type="button" className={styles.quiet} disabled={isBusy || !license || license.isRevoked} onClick={revoke}>
+                        <button type="button" data-sound="own" className={styles.quiet} disabled={isBusy || !license || license.isRevoked} onClick={() => {
+                                playSound("revoke");
+                                revoke();
+                            }}>
                             <T pt="Revogar" en="Revoke" />
                         </button>
                     </div>
@@ -269,7 +281,10 @@ export const Bench = () => {
                         value={cursor}
                         disabled={history.length < 2}
                         aria-valuetext={`${cursor + 1} / ${history.length}`}
-                        onChange={(event) => travelTo(Math.min(history.length - 1, Number(event.target.value)))}
+                        onChange={(event) => {
+                            playSound("tick");
+                            travelTo(Math.min(history.length - 1, Number(event.target.value)));
+                        }}
                     />
                 </div>
             </div>

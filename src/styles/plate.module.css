@@ -1,0 +1,52 @@
+/* Every section after the machine is another plate of it: brushed metal, a lit edge and two screws. */
+.plate {
+    --plate-corner: clamp(28px, 4.5vw, 64px);
+
+    position: relative;
+    z-index: 2;
+    margin-top: calc(var(--plate-corner) * -1);
+    padding: var(--section-space) var(--gutter) calc(var(--section-space) + var(--plate-corner));
+    overflow-x: clip;
+    border-radius: var(--plate-corner) var(--plate-corner) 0 0;
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.55), 0 -18px 40px rgb(0 0 0 / 0.22);
+}
+
+.plate::before,
+.plate::after {
+    content: "";
+    position: absolute;
+    top: clamp(16px, 2.2vw, 30px);
+    width: clamp(18px, 1.9vw, 26px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23f7f9f9'/%3E%3Cstop offset='1' stop-color='%23828b8d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='13' cy='13' r='13' fill='%23000' opacity='.28'/%3E%3Ccircle cx='13' cy='13' r='11.4' fill='url(%23a)'/%3E%3Cpath d='M13 7.6l4.7 2.7v5.4L13 18.4l-4.7-2.7v-5.4z' fill='%23252b2c'/%3E%3Cpath d='M8.3 15.7L13 18.4l4.7-2.7' fill='none' stroke='%23fff' stroke-opacity='.45'/%3E%3C/svg%3E") center / contain;
+}
+
+.plate::before {
+    left: clamp(16px, 2.2vw, 30px);
+}
+
+.plate::after {
+    right: clamp(16px, 2.2vw, 30px);
+    rotate: 24deg;
+}
+
+.titanium {
+    background: url("../assets/brushed.webp"), linear-gradient(100deg, #eef1f2, #d3d8db 38%, #e9ecee 62%, #cdd3d6) var(--titanium);
+}
+
+.brass {
+    background: url("../assets/brushed.webp"), linear-gradient(100deg, #e9c37b, #cd9c49 40%, #e6be74 64%, #c4923f) var(--gold);
+}
+
+.board {
+    box-shadow: inset 0 2px 0 rgb(127 240 192 / 0.28), 0 -18px 40px rgb(0 0 0 / 0.35);
+}
+
+/* Reads as stamped into the metal: the lower lip of each letter catches the light. */
+.titanium h2,
+.titanium h3,
+.brass h2,
+.brass h3 {
+    text-shadow: 0 1.5px 0 rgb(255 255 255 / 0.6);
+}

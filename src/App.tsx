@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Automation } from "./components/Automation";
 import { Bench } from "./components/Bench";
 import { Breakdown } from "./components/Breakdown";
@@ -10,9 +11,11 @@ import { LangSwitch } from "./components/LangSwitch";
 import { MachineRun } from "./components/MachineRun";
 import { Projects } from "./components/Projects";
 import { usePageTint } from "./hooks/usePageTint";
+import { listenForTaps } from "./sound/sound";
 
 const App = () => {
     usePageTint();
+    useEffect(listenForTaps, []);
 
     return (
         <>

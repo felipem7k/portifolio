@@ -1,20 +1,98 @@
-.contact {
+.gate {
     position: relative;
     z-index: 2;
-    padding: var(--section-space) var(--gutter) 40px;
-    background: var(--green-deep);
+    height: 240vh;
+    height: 240lvh;
+    margin-top: -40px;
+    background: var(--green-night);
+}
+
+/* Links to the contact land with the door already open. */
+.anchor {
+    position: absolute;
+    bottom: 0;
+    height: 100vh;
+    height: 100svh;
+}
+
+.stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+    overflow: clip;
+}
+
+/* The same green lid that covers the machine. */
+.door,
+.room,
+.rim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.door {
+    display: grid;
+    place-items: end center;
+    padding-bottom: 9vh;
+    background: url("../assets/brushed.webp"), radial-gradient(70% 80% at 30% 0, #2a8a6d, transparent), linear-gradient(150deg, #1b7a5f, #0d5a45 60%, #0a4636);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.4);
+    color: rgb(222 246 236 / 0.75);
+}
+
+.door span {
+    font-family: var(--font-code);
+    font-size: clamp(15px, 1.7vw, 24px);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.5);
+}
+
+.room {
+    display: grid;
+    align-items: center;
+    background: radial-gradient(55% 60% at 84% 46%, #0d4a38, transparent), var(--green-night);
     color: var(--on-dark);
+}
+
+.rim {
+    pointer-events: none;
+}
+
+.contact {
+    padding: 72px var(--gutter) 88px;
+    opacity: var(--arrival, 1);
+}
+
+.pass {
+    display: inline-block;
+    margin-bottom: 28px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: url("../assets/brushed.webp"), linear-gradient(100deg, #e9c37b, #cd9c49 45%, #e6be74);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 10px 22px rgb(0 0 0 / 0.35);
+    color: var(--green-night);
+    font-size: 16px;
+}
+
+.pass strong {
+    margin-left: 6px;
+    font-family: var(--font-code);
+    font-size: 15px;
+    font-weight: 600;
 }
 
 .contact h2 {
     max-width: 11em;
-    font-size: clamp(40px, 6.6vw, 104px);
-    line-height: 1.04;
+    font-size: min(clamp(38px, 6.4vw, 100px), 12svh);
+    line-height: 1.02;
 }
 
 .text {
     max-width: 30em;
-    margin-top: 36px;
+    margin-top: 28px;
     font-size: 19px;
     color: var(--on-dark-soft);
 }
@@ -24,7 +102,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 24px;
-    margin-top: 48px;
+    margin-top: 36px;
 }
 
 .email a {
@@ -52,7 +130,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px 28px;
-    margin-top: clamp(72px, 10vw, 144px);
+    margin-top: clamp(36px, 8svh, 96px);
     align-items: center;
 }
 
@@ -66,4 +144,27 @@
     margin-left: auto;
     color: var(--on-dark-soft);
     font-size: 15px;
+}
+
+/* No room to play with on a phone lying down, and no show for who asked for less motion. */
+@media (max-height: 560px), (prefers-reduced-motion: reduce) {
+    .gate,
+    .stage {
+        height: auto;
+    }
+
+    .stage,
+    .room {
+        position: relative;
+    }
+
+    .door,
+    .rim {
+        display: none;
+    }
+
+    .anchor {
+        top: 0;
+        bottom: auto;
+    }
 }
